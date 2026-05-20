@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HPS — Obed Teye Angmor, W.C.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Sora:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:          #f7f6f3;
+  --surface:     #ffffff;
+  --surface2:    #f2f1ee;
+  --surface3:    #eae9e4;
+  --border:      #e2e0da;
+  --border2:     #d4d1c9;
+  --text:        #1a1916;
+  --text-muted:  #6b6860;
+  --text-faint:  #b0ada5;
+  --gold:        #a07c28;
+  --gold-dim:    #c9a84c;
+  --gold-glow:   rgba(160,124,40,0.08);
+  --gold-light:  #7a5e1a;
+  --crit:        #b03030;
+  --crit-dim:    rgba(176,48,48,0.1);
+  --stable:      #1f8c52;
+  --stable-dim:  rgba(31,140,82,0.1);
+  --neglect:     #b06018;
+  --neglect-dim: rgba(176,96,24,0.1);
+  --cat-med:     #2a6faa;
+  --cat-wc:      #a07c28;
+  --cat-min:     #6a50c8;
+  --cat-form:    #1f8c52;
+  --sw: 248px;
+  --radius: 7px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html,body{height:100%;background:var(--bg);color:var(--text);
+  font-family:'Sora',sans-serif;font-size:13px;line-height:1.6;overflow:hidden;}
+
+#app{display:flex;height:100vh;overflow:hidden;}
+
+/* ─── SIDEBAR ─── */
+#sidebar{
+  width:var(--sw);min-width:var(--sw);
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+#sb-header{
+  padding:22px 20px 18px;
+  border-bottom:1px solid var(--border);
+  background: linear-gradient(180deg, rgba(160,124,40,0.05) 0%, transparent 100%);
+}
+.sb-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;font-weight:700;
+  color:var(--gold);letter-spacing:0.04em;line-height:1.1;
+}
+.sb-sub{font-size:9.5px;color:var(--text-muted);margin-top:4px;letter-spacing:0.1em;text-transform:uppercase;}
+.sb-user{font-size:10px;color:var(--text-faint);margin-top:8px;font-style:italic;font-family:'Cormorant Garamond',serif;}
+
+#sb-nav{flex:1;padding:14px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:1px;}
+
+.nav-section{
+  font-size:8.5px;font-weight:700;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--text-faint);
+  padding:14px 8px 6px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 10px;border-radius:5px;cursor:pointer;
+  font-size:12px;font-weight:400;color:var(--text-muted);
+  transition:all 0.13s ease;border:1px solid transparent;
+}
+.nav-item:hover{background:var(--surface2);color:var(--text);}
+.nav-item.active{
+  background:var(--gold-glow);color:var(--gold);
+  border-color:rgba(201,168,76,0.2);font-weight:500;
+}
+.nav-icon{width:15px;text-align:center;font-size:13px;flex-shrink:0;opacity:0.85;}
+
+#sb-footer{
+  padding:14px 18px;border-top:1px solid var(--border);
+}
+.sb-quote{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:11.5px;color:var(--text-faint);line-height:1.6;
+}
+
+/* ─── MAIN ─── */
+#main{flex:1;overflow-y:auto;display:flex;flex-direction:column;}
+
+#topbar{
+  position:sticky;top:0;z-index:10;
+  background:var(--bg);border-bottom:1px solid var(--border);
+  padding:13px 28px;display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:blur(8px);
+}
+.topbar-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;font-weight:600;color:var(--text);
+}
+.topbar-date{font-size:10.5px;color:var(--text-muted);text-align:right;line-height:1.5;}
+
+/* ─── VIEWS ─── */
+.view{display:none;padding:26px;flex:1;}
+.view.active{display:block;}
+
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:27px;font-weight:600;color:var(--text);line-height:1.2;
+}
+.sec-desc{font-size:11.5px;color:var(--text-muted);margin-top:5px;max-width:580px;line-height:1.7;}
+.sec-header{margin-bottom:22px;}
+
+/* ─── CARDS ─── */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px;
+}
+.card-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px;
+}
+.card-sub{font-size:11px;color:var(--text-muted);margin-bottom:12px;}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:13px;}
+
+/* ─── BADGES ─── */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 7px;border-radius:100px;
+  font-size:9.5px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;
+}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+.b-active{background:rgba(74,143,212,0.15);color:var(--cat-med);}
+.b-stable{background:var(--stable-dim);color:var(--stable);}
+.b-critical{background:var(--crit-dim);color:var(--crit);}
+.b-neglected{background:var(--neglect-dim);color:var(--neglect);}
+
+/* ─── THREAD CARDS ─── */
+.tc{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:15px 15px 13px 18px;
+  cursor:pointer;transition:all 0.18s ease;
+  position:relative;overflow:hidden;
+}
+.tc::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  border-radius:0 2px 2px 0;
+}
+.tc[data-cat="academic"]::before{background:var(--cat-med);}
+.tc[data-cat="white-core"]::before{background:var(--cat-wc);}
+.tc[data-cat="ministry"]::before{background:var(--cat-min);}
+.tc[data-cat="formation"]::before{background:var(--cat-form);}
+.tc:hover{border-color:var(--border2);background:var(--surface2);transform:translateY(-1px);}
+
+.tc-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:9px;}
+.tc-name{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--text);line-height:1.3;}
+.tc-sub{font-size:10px;color:var(--text-muted);margin-top:2px;line-height:1.4;}
+.tc-meta{text-align:right;flex-shrink:0;margin-left:10px;}
+.tc-days{font-size:9.5px;color:var(--text-muted);margin-top:5px;white-space:nowrap;}
+.tc-days.warn{color:var(--neglect);}
+.tc-days.crit{color:var(--crit);}
+
+.tc-next{
+  font-size:11px;color:var(--text-muted);
+  margin-top:9px;padding-top:9px;border-top:1px solid var(--border);line-height:1.55;
+}
+.tc-next-label{
+  font-size:8.5px;font-weight:700;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--text-faint);display:block;margin-bottom:3px;
+}
+.tc-btns{display:flex;gap:5px;margin-top:10px;}
+
+/* ─── BUTTONS ─── */
+.btn{
+  padding:7px 13px;border-radius:5px;border:1px solid transparent;
+  cursor:pointer;font-family:'Sora',sans-serif;
+  font-size:11px;font-weight:500;transition:all 0.13s ease;
+}
+.btn-gold{background:var(--gold);color:#07080d;border-color:var(--gold);}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-outline{background:transparent;color:var(--text-muted);border-color:var(--border);}
+.btn-outline:hover{border-color:var(--gold-dim);color:var(--gold);}
+.btn-ghost{background:transparent;color:var(--text-muted);border-color:transparent;padding:7px 9px;}
+.btn-ghost:hover{background:var(--surface2);color:var(--text);}
+.btn-danger{background:transparent;color:var(--crit);border-color:var(--crit-dim);}
+.btn-sm{padding:5px 10px;font-size:10px;}
+
+/* ─── FORMS ─── */
+.fg{margin-bottom:15px;}
+.fl{
+  display:block;font-size:9.5px;font-weight:700;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--text-muted);margin-bottom:5px;
+}
+.fi,.fta,.fsel{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  border-radius:5px;padding:8px 11px;color:var(--text);
+  font-family:'Sora',sans-serif;font-size:12px;outline:none;
+  transition:border-color 0.13s;
+}
+.fi:focus,.fta:focus,.fsel:focus{border-color:var(--gold-dim);}
+.fta{resize:vertical;min-height:72px;line-height:1.6;}
+.fsel option{background:var(--surface2);}
+
+/* ─── STAT CARDS ─── */
+.stat-c{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px;text-align:center;
+}
+.stat-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;font-weight:700;color:var(--gold);line-height:1;
+}
+.stat-l{
+  font-size:9px;color:var(--text-muted);
+  text-transform:uppercase;letter-spacing:0.1em;margin-top:5px;
+}
+
+/* ─── ALERTS ─── */
+.alert{
+  padding:11px 14px;border-radius:5px;font-size:11.5px;
+  margin-bottom:12px;display:flex;gap:9px;align-items:flex-start;line-height:1.5;
+}
+.a-warn{background:var(--neglect-dim);border:1px solid rgba(192,112,40,0.25);color:var(--neglect);}
+.a-crit{background:var(--crit-dim);border:1px solid rgba(176,48,48,0.25);color:var(--crit);}
+.a-info{background:var(--gold-glow);border:1px solid rgba(201,168,76,0.2);color:var(--gold);}
+.a-stable{background:var(--stable-dim);border:1px solid rgba(42,158,94,0.2);color:var(--stable);}
+
+/* ─── TRIAGE ─── */
+.tq{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:14px;}
+.tq-num{font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:5px;}
+.tq-text{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--text);margin-bottom:12px;line-height:1.4;}
+.tq-hint{font-weight:300;font-size:14px;color:var(--text-muted);}
+.tq-item{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:4px;cursor:pointer;transition:background 0.1s;}
+.tq-item:hover{background:var(--surface2);}
+.tq-cb{width:15px;height:15px;accent-color:var(--gold);cursor:pointer;}
+.tq-label{font-size:12px;color:var(--text-muted);cursor:pointer;}
+
+.plist{list-style:none;}
+.pitem{display:flex;align-items:center;gap:12px;padding:11px 13px;background:var(--surface2);border:1px solid var(--border);border-radius:5px;margin-bottom:7px;}
+.pnum{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold);width:22px;text-align:center;flex-shrink:0;}
+.pname{font-size:13px;font-weight:500;color:var(--text);}
+.preason{font-size:10.5px;color:var(--text-muted);margin-top:2px;}
+
+/* ─── STABLE DEF ─── */
+.sdb{
+  background:var(--stable-dim);border:1px solid rgba(42,158,94,0.2);
+  border-radius:5px;padding:12px 14px;margin-top:12px;
+}
+.sdb-label{font-size:8.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--stable);margin-bottom:5px;}
+.sdb-text{font-size:11.5px;color:var(--text);line-height:1.65;}
+
+/* ─── PRINCIPLE BOX ─── */
+.pb{
+  background:var(--gold-glow);border:1px solid rgba(201,168,76,0.18);
+  border-radius:5px;padding:13px 15px;margin-bottom:18px;
+}
+.pb-text{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:13.5px;color:var(--gold);line-height:1.65;
+}
+
+/* ─── TIME BLOCKS ─── */
+.tb{padding:10px 13px;border-radius:5px;margin-bottom:7px;border-left:3px solid;}
+.tb.fixed{background:rgba(74,143,212,0.07);border-left-color:var(--cat-med);}
+.tb.protected{background:rgba(201,168,76,0.07);border-left-color:var(--gold);}
+.tb.flex{background:rgba(138,112,224,0.07);border-left-color:var(--cat-min);}
+.tb-label{font-size:8.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);margin-bottom:2px;}
+.tb-name{font-size:12.5px;color:var(--text);font-weight:500;}
+.tb-detail{font-size:10.5px;color:var(--text-muted);margin-top:2px;}
+
+/* ─── REVIEW TABS ─── */
+.rt-bar{
+  display:flex;gap:3px;margin-bottom:22px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:6px;padding:3px;width:fit-content;
+}
+.rt{
+  padding:7px 18px;border-radius:4px;cursor:pointer;
+  font-size:11.5px;font-weight:500;color:var(--text-muted);
+  transition:all 0.13s;border:none;background:none;font-family:'Sora',sans-serif;
+}
+.rt.active{background:var(--surface3);color:var(--gold);}
+.rt:hover:not(.active){color:var(--text);}
+
+.rci{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--border);}
+.rci:last-child{border-bottom:none;}
+.rc{width:15px;height:15px;accent-color:var(--gold);margin-top:2px;flex-shrink:0;}
+.rct{font-size:12px;color:var(--text-muted);line-height:1.55;cursor:pointer;}
+
+/* ─── EXIT NOTES ─── */
+.en{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-bottom:9px;}
+.en-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;}
+.en-thread{font-weight:600;font-size:12.5px;color:var(--text);}
+.en-time{font-size:9.5px;color:var(--text-muted);}
+.en-sec{margin-bottom:7px;}
+.en-label{font-size:8.5px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--text-faint);margin-bottom:2px;}
+.en-content{font-size:11.5px;color:var(--text-muted);line-height:1.55;}
+
+/* ─── MODAL ─── */
+.mo{
+  position:fixed;inset:0;background:rgba(0,0,0,0.35);
+  z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.mc{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:9px;padding:26px;width:100%;
+  max-width:580px;max-height:90vh;overflow-y:auto;
+}
+.mh{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;}
+.mt{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--text);}
+.mcl{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:17px;padding:2px;line-height:1;}
+.mcl:hover{color:var(--text);}
+.mf{display:flex;gap:9px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);}
+
+/* ─── THREAD DETAIL ─── */
+.td-hero{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 20px 20px 23px;
+  margin-bottom:16px;position:relative;overflow:hidden;
+}
+.td-hero::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;}
+.td-hero[data-cat="academic"]::before{background:var(--cat-med);}
+.td-hero[data-cat="white-core"]::before{background:var(--cat-wc);}
+.td-hero[data-cat="ministry"]::before{background:var(--cat-min);}
+.td-hero[data-cat="formation"]::before{background:var(--cat-form);}
+
+/* ─── HISTORY LOG ─── */
+.hist-item{
+  display:flex;gap:12px;padding:10px 0;
+  border-bottom:1px solid var(--border);
+}
+.hist-item:last-child{border-bottom:none;}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.card{box-shadow:0 1px 3px rgba(0,0,0,0.04);}
+#topbar{box-shadow:0 1px 0 var(--border);}
+#sidebar{box-shadow:1px 0 0 var(--border);}
+.tc:hover{box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.mo .mc{box-shadow:0 8px 40px rgba(0,0,0,0.14);}
+
+.hidden{display:none !important;}
+.divider{border:none;border-top:1px solid var(--border);margin:22px 0;}
+.empty-state{text-align:center;padding:36px 20px;}
+.empty-icon{font-size:28px;opacity:0.3;margin-bottom:10px;}
+.empty-text{font-size:12px;color:var(--text-muted);}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<div id="sidebar">
+  <div id="sb-header">
+    <div class="sb-logo">W.C. · HPS</div>
+    <div class="sb-sub">Holistic Progress System</div>
+    <div class="sb-user">Obed Teye Angmor, W.C.</div>
+  </div>
+  <nav id="sb-nav">
+    <span class="nav-section">Operations</span>
+    <div class="nav-item active" data-view="dashboard"><span class="nav-icon">◈</span> Dashboard</div>
+    <div class="nav-item" data-view="threads"><span class="nav-icon">⟐</span> Thread Registry</div>
+    <div class="nav-item" data-view="triage"><span class="nav-icon">⊕</span> Daily Triage</div>
+    <div class="nav-item" data-view="exit-notes"><span class="nav-icon">⊢</span> Exit Notes</div>
+
+    <span class="nav-section">Planning</span>
+    <div class="nav-item" data-view="time-arch"><span class="nav-icon">▦</span> Time Architecture</div>
+    <div class="nav-item" data-view="pulse"><span class="nav-icon">◉</span> Pulse Reviews</div>
+
+    <span class="nav-section">Reference</span>
+    <div class="nav-item" data-view="principles"><span class="nav-icon">✦</span> System Principles</div>
+  </nav>
+  <div id="sb-footer">
+    <div class="sb-quote">"No thread invisible. No switch unplanned."</div>
+  </div>
+</div>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<div id="main">
+  <div id="topbar">
+    <div class="topbar-title" id="topbar-title">Dashboard</div>
+    <div class="topbar-date" id="topbar-date"></div>
+  </div>
+
+  <!-- ── DASHBOARD ── -->
+  <div class="view active" id="view-dashboard">
+    <div id="dash-alerts"></div>
+    <div class="g4" id="dash-stats" style="margin-bottom:22px;"></div>
+    <div class="sec-header" style="display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div class="sec-title">Active Threads</div>
+        <div class="sec-desc">Every active responsibility, visible. Click to inspect, touch, or log an exit note.</div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="navigate('triage')">⊕ Run Triage</button>
+    </div>
+    <div class="g2" id="dash-grid"></div>
+  </div>
+
+  <!-- ── THREAD REGISTRY ── -->
+  <div class="view" id="view-threads">
+    <div class="sec-header" style="display:flex;align-items:flex-start;justify-content:space-between;">
+      <div>
+        <div class="sec-title">Thread Registry</div>
+        <div class="sec-desc">All active responsibilities. Every thread has a name, stable state definition, and a next action.</div>
+      </div>
+      <button class="btn btn-gold" onclick="openAddModal()">+ New Thread</button>
+    </div>
+    <div id="thread-list"></div>
+  </div>
+
+  <!-- ── TRIAGE ── -->
+  <div class="view" id="view-triage">
+    <div class="sec-header">
+      <div class="sec-title">Daily Triage Protocol</div>
+      <div class="sec-desc">Run every morning. Answer four questions. Generate today's priority order. Maximum three active threads per day.</div>
+    </div>
+    <div class="pb"><div class="pb-text">The ER doctor does not go to whoever is screaming loudest — they go to whoever is most critical by clinical criteria. Triage is a clinical discipline, not an emotional one.</div></div>
+
+    <div id="triage-form">
+      <div class="tq">
+        <div class="tq-num">Question 01 — First Priority</div>
+        <div class="tq-text">Is anything actively deteriorating? <span class="tq-hint">(Exam within 48 hrs, deadline today, someone waiting on a decision from me)</span></div>
+        <div id="tq1"></div>
+      </div>
+      <div class="tq">
+        <div class="tq-num">Question 02 — Second Priority</div>
+        <div class="tq-text">Is anything at a critical transition point? <span class="tq-hint">(Needs a decision before it can move forward)</span></div>
+        <div id="tq2"></div>
+      </div>
+      <div class="tq">
+        <div class="tq-num">Question 03 — Third Priority</div>
+        <div class="tq-text">What has been neglected longest? <span class="tq-hint">(Parked too long, drifting toward instability)</span></div>
+        <div id="tq3"></div>
+      </div>
+      <div class="tq">
+        <div class="tq-num">Question 04 — Strategic Priority</div>
+        <div class="tq-text">What is the highest-leverage thing I can do today for long-term trajectory? <span class="tq-hint">(Vision and institution-building work — it never screams)</span></div>
+        <div id="tq4"></div>
+      </div>
+      <div style="display:flex;gap:9px;">
+        <button class="btn btn-gold" onclick="genTriage()">Generate Priority Order</button>
+        <button class="btn btn-outline" onclick="clearTriage()">Clear</button>
+      </div>
+    </div>
+
+    <div id="triage-out" class="hidden" style="margin-top:26px;">
+      <div class="sec-title" style="font-size:19px;margin-bottom:14px;">Today's Priority Order</div>
+      <ul class="plist" id="plist"></ul>
+      <div style="display:flex;gap:9px;margin-top:14px;">
+        <button class="btn btn-gold" onclick="saveTriage()">Save Triage Log</button>
+        <button class="btn btn-outline" onclick="document.getElementById('triage-out').classList.add('hidden')">Back</button>
+      </div>
+    </div>
+
+    <hr class="divider" style="margin-top:30px;">
+    <div style="font-size:16px;font-family:'Cormorant Garamond',serif;font-weight:600;margin-bottom:14px;">Triage History</div>
+    <div id="triage-hist"></div>
+  </div>
+
+  <!-- ── EXIT NOTES ── -->
+  <div class="view" id="view-exit-notes">
+    <div class="sec-header" style="display:flex;align-items:flex-start;justify-content:space-between;">
+      <div>
+        <div class="sec-title">Exit Notes</div>
+        <div class="sec-desc">Every time you leave a thread, log an exit note. This externalizes your working memory and collapses re-entry cost.</div>
+      </div>
+      <button class="btn btn-gold" onclick="openExitModal(null)">+ New Exit Note</button>
+    </div>
+    <div class="pb"><div class="pb-text">Without an exit note, your subconscious keeps the thread alive in background processing — which is the actual source of mental fatigue. The exit note tells your brain: this is handled. You can release it.</div></div>
+    <div id="en-list"></div>
+  </div>
+
+  <!-- ── TIME ARCHITECTURE ── -->
+  <div class="view" id="view-time-arch">
+    <div class="sec-header">
+      <div class="sec-title">Time Architecture</div>
+      <div class="sec-desc">Your proportional weekly allocation. Every thread gets touched at minimum within its required window. No thread has zero contact for more than 7 days.</div>
+    </div>
+    <div class="pb"><div class="pb-text">Triage tells you what gets attention. Time architecture ensures every thread gets some attention within a defined window — not just when it's screaming.</div></div>
+    <div class="g2" style="margin-bottom:20px;">
+      <div class="card"><div class="card-title">Fixed Blocks</div><div class="card-sub">Cannot move. Non-negotiable.</div><div id="ta-fixed"></div></div>
+      <div class="card"><div class="card-title">Protected Blocks</div><div class="card-sub">Assigned to threads. Do not yield unless something is actively deteriorating.</div><div id="ta-prot"></div></div>
+      <div class="card"><div class="card-title">Flex Blocks</div><div class="card-sub">Available for triage-identified urgencies.</div><div id="ta-flex"></div></div>
+      <div class="card"><div class="card-title">Thread Touch Minimums</div><div class="card-sub">Required weekly contacts per thread.</div><div id="ta-touch"></div></div>
+    </div>
+    <hr class="divider">
+    <div style="font-size:16px;font-family:'Cormorant Garamond',serif;font-weight:600;margin-bottom:14px;">Weekly Allocation Matrix</div>
+    <div id="ta-matrix"></div>
+  </div>
+
+  <!-- ── PULSE REVIEWS ── -->
+  <div class="view" id="view-pulse">
+    <div class="sec-header">
+      <div class="sec-title">Pulse Reviews</div>
+      <div class="sec-desc">Three nested review cycles. The system decays without these. Run them without exception.</div>
+    </div>
+    <div class="rt-bar">
+      <button class="rt active" data-r="daily">Daily · 5–10 min</button>
+      <button class="rt" data-r="weekly">Weekly · 20–30 min</button>
+      <button class="rt" data-r="monthly">Monthly · 45–60 min</button>
+    </div>
+    <div id="r-daily" class="r-content">
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-title" style="margin-bottom:13px;">Morning Protocol</div>
+        <div id="r-daily-am"></div>
+      </div>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-title" style="margin-bottom:13px;">Evening Debrief</div>
+        <div id="r-daily-pm"></div>
+      </div>
+      <button class="btn btn-gold" onclick="logReview('daily')">Log Daily Review</button>
+    </div>
+    <div id="r-weekly" class="r-content hidden">
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-title" style="margin-bottom:13px;">Weekly Thread Assessment</div>
+        <div id="r-weekly-list"></div>
+      </div>
+      <button class="btn btn-gold" onclick="logReview('weekly')">Log Weekly Review</button>
+    </div>
+    <div id="r-monthly" class="r-content hidden">
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-title" style="margin-bottom:13px;">Monthly System Audit</div>
+        <div id="r-monthly-list"></div>
+      </div>
+      <button class="btn btn-gold" onclick="logReview('monthly')">Log Monthly Audit</button>
+    </div>
+    <hr class="divider">
+    <div style="font-size:16px;font-family:'Cormorant Garamond',serif;font-weight:600;margin-bottom:14px;">Review History</div>
+    <div id="rev-hist"></div>
+  </div>
+
+  <!-- ── PRINCIPLES ── -->
+  <div class="view" id="view-principles">
+    <div class="sec-header">
+      <div class="sec-title">System Principles</div>
+      <div class="sec-desc">The governing logic behind every component. Return here when the system feels mechanical or when you've lost the thread of why.</div>
+    </div>
+    <div id="principles-content"></div>
+  </div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ═══════ MODALS ═══════ -->
+
+<!-- Thread Detail -->
+<div class="mo hidden" id="mo-detail">
+  <div class="mc" style="max-width:640px;">
+    <div class="mh">
+      <div class="mt" id="mo-detail-name">Thread</div>
+      <button class="mcl" onclick="closeModal('mo-detail')">✕</button>
+    </div>
+    <div id="mo-detail-body"></div>
+    <div class="mf">
+      <button class="btn btn-outline" onclick="fromDetailToExit()">Log Exit Note</button>
+      <button class="btn btn-gold" onclick="touchFromDetail()">✓ Mark Touched Today</button>
+      <button class="btn btn-ghost" onclick="closeModal('mo-detail')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit Thread -->
+<div class="mo hidden" id="mo-thread">
+  <div class="mc">
+    <div class="mh">
+      <div class="mt" id="mo-thread-title">New Thread</div>
+      <button class="mcl" onclick="closeModal('mo-thread')">✕</button>
+    </div>
+    <div class="fg"><label class="fl">Thread Name</label><input class="fi" id="tf-name" placeholder="e.g. White C.O.R.E. Research"></div>
+    <div class="fg"><label class="fl">Subtitle / Scope</label><input class="fi" id="tf-sub" placeholder="Brief descriptor"></div>
+    <div class="fg">
+      <label class="fl">Category</label>
+      <select class="fsel" id="tf-cat">
+        <option value="academic">Academic / Medical</option>
+        <option value="white-core">White C.O.R.E.</option>
+        <option value="ministry">Ministry & Leadership</option>
+        <option value="formation">Personal Formation</option>
+      </select>
+    </div>
+    <div class="fg"><label class="fl">Stable State Definition</label><textarea class="fta" id="tf-stable" placeholder="What does 'stable' mean for this thread? Minimum condition that allows you to park it without anxiety."></textarea></div>
+    <div class="fg"><label class="fl">Current Next Action</label><textarea class="fta" id="tf-next" style="min-height:55px;" placeholder="Specific enough to start immediately on return."></textarea></div>
+    <div class="fg"><label class="fl">Weekly Minimum Touches</label><input class="fi" id="tf-touches" type="number" min="1" max="7" value="2"></div>
+    <div class="mf">
+      <button class="btn btn-outline" onclick="closeModal('mo-thread')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveThread()">Save Thread</button>
+    </div>
+  </div>
+</div>
+
+<!-- Exit Note -->
+<div class="mo hidden" id="mo-exit">
+  <div class="mc">
+    <div class="mh">
+      <div class="mt">Log Exit Note</div>
+      <button class="mcl" onclick="closeModal('mo-exit')">✕</button>
+    </div>
+    <div class="fg"><label class="fl">Thread</label><select class="fsel" id="en-thread"></select></div>
+    <div class="fg"><label class="fl">Where I stopped</label><textarea class="fta" id="en-where" style="min-height:55px;" placeholder="One sentence: exactly where you are in this thread."></textarea></div>
+    <div class="fg">
+      <label class="fl">Why I stopped</label>
+      <select class="fsel" id="en-why">
+        <option value="stable">Thread reached stable state</option>
+        <option value="urgent-switch">Urgent switch required by triage</option>
+        <option value="time-ended">Time block ended</option>
+        <option value="interruption">External interruption</option>
+        <option value="energy">Energy depleted</option>
+      </select>
+    </div>
+    <div class="fg"><label class="fl">Next action when I return</label><textarea class="fta" id="en-next" placeholder="Specific enough to start without re-reading everything."></textarea></div>
+    <div class="fg"><label class="fl">Open questions or tensions (optional)</label><textarea class="fta" id="en-q" placeholder="Things your brain would otherwise ruminate on. Write them here and release them."></textarea></div>
+    <div class="mf">
+      <button class="btn btn-outline" onclick="closeModal('mo-exit')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveExit()">Save Exit Note</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// DEFAULT DATA
+// ═══════════════════════════════════════════════════
+
+const DEFAULT_THREADS = [
+  {
+    id:'medical-school',
+    name:'Medical School',
+    subtitle:'University of Ghana Medical School — 7-Year Integrated Programme',
+    category:'academic',
+    stable:'No examination within 5 days. Daily study quota completed. No outstanding clinical write-ups, ward round preparations, or academic submissions pending.',
+    status:'active',
+    lastTouched:null,
+    nextAction:'Identify the current study topic or clinical preparation task and begin.',
+    minTouches:6, priority:1
+  },
+  {
+    id:'wc-holding',
+    name:'White C.O.R.E. Inc.',
+    subtitle:'Holding Company — Civilizational Framework, 17 Systems, Founding Vision',
+    category:'white-core',
+    stable:'Founding vision document has a defined next action. No structural decisions pending that block downstream subsidiaries. Company framework notes are current and dated.',
+    status:'active',
+    lastTouched:null,
+    nextAction:'Continue the founding vision document or advance the 17-system civilizational framework.',
+    minTouches:2, priority:2
+  },
+  {
+    id:'wc-health',
+    name:'White C.O.R.E. Health Inc.',
+    subtitle:'Anchor Subsidiary — Heaven-Class Healthcare Ecosystem',
+    category:'white-core',
+    stable:'Operational and institutional framework document has a clear next action. No clinical partnerships or institutional contacts awaiting a response from me.',
+    status:'active',
+    lastTouched:null,
+    nextAction:'Define the next section of the health subsidiary framework or institutional design.',
+    minTouches:2, priority:3
+  },
+  {
+    id:'earth-out-of-order',
+    name:'Earth Out of Order',
+    subtitle:'White C.O.R.E. Civilizational Research Archive — All 17 Human Systems',
+    category:'white-core',
+    stable:'Current research chapter has a defined next section. Active citations and sources are tracked. No chapter is mid-draft without a saved exit note.',
+    status:'active',
+    lastTouched:null,
+    nextAction:'Identify the next system chapter to research, or advance the current draft section.',
+    minTouches:2, priority:4
+  },
+  {
+    id:'wc-research',
+    name:'White C.O.R.E. Research',
+    subtitle:'Biomedical Engineering · Systems Biology · Health Systems Architecture',
+    category:'white-core',
+    stable:'Active reading has a defined stopping point noted. Key insights from the current book or paper are logged in the research journal with application notes for White C.O.R.E.',
+    status:'active',
+    lastTouched:null,
+    nextAction:'Log insights from current reading or identify the next research source in the queue.',
+    minTouches:2, priority:5
+  },
+  {
+    id:'pensa-health',
+    name:'PENSA Legon Health Committee',
+    subtitle:'Founding Chairperson — Committee Operations & Year-One Action Plan',
+    category:'ministry',
+    stable:'No committee meeting within 48 hours unprepped. No committee member awaiting a decision or response from me. Year-one action plan has an active item identified and in motion.',
+    status:'active',
+    lastTouched:null,
+    nextAction:'Review the year-one action plan and confirm or advance the current active item.',
+    minTouches:2, priority:6
+  },
+  {
+    id:'yam-media',
+    name:'YAM — Media Department',
+    subtitle:'Head of Media — Production, Content & Communications',
+    category:'ministry',
+    stable:'No upcoming event or production unprepped. No pending media request from YAM leadership awaiting my response. Current media project has a defined next production step documented.',
+    status:'active',
+    lastTouched:null,
+    nextAction:'Check for pending media requests. Document the next production or content step.',
+    minTouches:2, priority:7
+  },
+  {
+    id:'personal-formation',
+    name:'Personal Formation',
+    subtitle:'Morning Devotion · Evening Prayer · Journaling · Strategic Reading',
+    category:'formation',
+    stable:'Morning devotion completed today. Evening prayer time is set. Journaling is current within 48 hours. Current reading book has an active bookmark and insight notes written.',
+    status:'active',
+    lastTouched:null,
+    nextAction:'Complete morning devotion. Set evening prayer time. Journal current reflections.',
+    minTouches:7, priority:8
+  }
+];
+
+const PRINCIPLES = [
+  { title:'The Governing Rule', body:'No thread should be invisible. No switch should be unplanned. Invisible threads drain you unconsciously. Unplanned switches destroy focus and produce guilt. This system makes everything visible and every switch a deliberate act based on clear criteria — not emotional weight or proximity.' },
+  { title:'The ER Doctor Standard', body:'The ER doctor does not hold 12 patients in their head simultaneously. They have a system — nurses, monitors, charts — that tracks state. Their personal cognitive load is: who needs me right now, and where do I re-enter when I return? The system tracks state. You direct attention. Do not conflate the two roles.' },
+  { title:'Stable Is Not Done', body:'"Stable" and "done" are categorically different states. Done means complete. Stable means the thread is not bleeding, not deteriorating, and can wait 24–72 hours for your return without losing significant ground. You cannot switch confidently without a clear definition of stable for each thread. Without it, your brain will not let you leave — so you either stay until it\'s done, or you leave with guilt and ruminative processing.' },
+  { title:'The Exit Note Principle', body:'Every time you leave a thread without an exit note, your subconscious continues to process it in the background. This background processing is the actual source of mental fatigue during multi-thread operation — not the switching itself. The exit note tells your brain: this is handled. You can release it. The act of writing it is an act of cognitive closure.' },
+  { title:'The Touch Rule', body:'Every thread must be touched at least once within its minimum window. A thread with zero contact for two weeks is not parked — it is dying. Formation threads require daily contact. Medical school threads require near-daily contact during active periods. White C.O.R.E. threads require at minimum two touches per week to maintain trajectory. Enforce these minimums without exception. Anything below minimum is not strategic parking — it is passive abandonment.' },
+  { title:'The 200-Company Distinction', body:'At the scale of 200 companies, the skill required is systems design and delegation architecture — you build the system that juggles, not you personally. Rockefeller did not track 40 refineries in his head. He built org structures, reporting systems, and installed lieutenants. Your current problem — medical school, White C.O.R.E., PENSA, YAM, formation — requires the operational triage skill. Build this skill now. Build the delegation architecture as the institution scales. Do not conflate these two levels.' },
+  { title:'Grace Operates Through Structure', body:'The capacity to hold multiple responsibilities and perform excellently in each one has a spiritual dimension. But grace operates through structure, not instead of it. Moses had a court system. Paul had Timothy and Titus. Rockefeller had Standard Oil\'s org chart. The system does not replace the grace — it gives the grace something to work through. Build the structure. The grace has something to run on.' },
+  { title:'Holistic Progress', body:'The body does not neglect one system and focus on another until it is finished. At every point in time, something is developing across multiple systems concurrently. Growth is not sequential — it is concurrent and proportional. Holistic Progress is the discipline of ensuring all threads are, at minimum, stable, and that at least one thread is receiving active development at any given time. Nothing abandoned. Nothing neglected past its threshold.' },
+  { title:'The Behavioral Accountability Standard', body:'Intellectual clarity is not execution. You have a documented pattern of resolving tension at the level of ideas rather than at the level of action — producing insight without transformation. The weekly and monthly reviews exist specifically to detect this. Ask directly: what actually moved this week? Not what was understood. What moved. If the answer is consistently "nothing," the system is being studied rather than used.' }
+];
+
+const FIXED_BLOCKS = [
+  { name:'Morning Devotion', detail:'Before anything else — architecturally first', time:'Before 7:30 AM · Daily' },
+  { name:'Lectures & Clinicals', detail:'University of Ghana Medical School — scheduled timetable', time:'Per timetable' },
+  { name:'Evening Prayer', detail:'End of active day — architecturally last', time:'Before sleep · Daily' },
+  { name:'Sleep', detail:'Minimum 7 hours — cognitive performance is non-negotiable', time:'Night' }
+];
+
+const PROT_BLOCKS = [
+  { name:'White C.O.R.E. Deep Work', detail:'Vision documents, civilizational framework, Earth Out of Order', time:'2–3 hrs · 4× weekly' },
+  { name:'Medical Study Block', detail:'Self-directed study beyond lectures — Internal Medicine track', time:'2 hrs · 5× weekly' },
+  { name:'PENSA Health Committee', detail:'Year-one planning, member coordination, operations', time:'1 hr · 2× weekly' },
+  { name:'YAM Media Work', detail:'Production, content creation, media communications', time:'1 hr · 2× weekly' },
+  { name:'Strategic Reading', detail:'Biomedical, systems biology, theology — insights logged', time:'45 min · Daily' }
+];
+
+const FLEX_BLOCKS = [
+  { name:'Triage Overflow', detail:'For threads flagged as urgent in that day\'s protocol', time:'1–2 hrs · As needed' },
+  { name:'White C.O.R.E. Research', detail:'Reading, note-taking, citation tracking', time:'Flex slots' },
+  { name:'Journaling', detail:'Reflection, formation, insight capture, self-assessment', time:'20 min · Daily' },
+  { name:'Administrative Tasks', detail:'Emails, logistics, low-leverage — batched, not scattered', time:'30 min · Batched' }
+];
+
+const WEEKLY_MATRIX = [
+  { name:'Devotion + Prayer', cells:['✓','✓','✓','✓','✓','✓','✓'], cat:'formation' },
+  { name:'Medical Study', cells:['✓','✓','✓','✓','✓','',''], cat:'academic' },
+  { name:'WC Deep Work', cells:['✓','','✓','','✓','✓',''], cat:'white-core' },
+  { name:'Earth Out of Order', cells:['','✓','','✓','','✓',''], cat:'white-core' },
+  { name:'WC Research', cells:['✓','','✓','','✓','',''], cat:'white-core' },
+  { name:'PENSA Health', cells:['','✓','','','✓','',''], cat:'ministry' },
+  { name:'YAM Media', cells:['✓','','','✓','','',''], cat:'ministry' },
+  { name:'Strategic Reading', cells:['✓','✓','✓','✓','✓','✓',''], cat:'formation' },
+  { name:'Journaling', cells:['✓','✓','✓','✓','✓','✓','✓'], cat:'formation' }
+];
+
+const DAILY_AM = [
+  'Morning devotion completed — do not skip this anchor',
+  'Run the Daily Triage Protocol (5–10 min)',
+  'Identify which threads get attention today — maximum 3 active threads',
+  'Confirm all threads are at stable state or have a current exit note',
+  'Set intention: what does a successful day look like for the top-priority thread?'
+];
+const DAILY_PM = [
+  'Evening prayer completed',
+  'Log exit note for every thread touched today',
+  'Confirm no thread was left mid-task without an exit note',
+  'Journal: what happened today worth preserving?',
+  'Tomorrow: flag any threads that need urgent attention based on today'
+];
+const WEEKLY_R = [
+  'Review the full Thread Registry — is every thread stable or active?',
+  'Has any thread exceeded its weekly touch minimum? Address it.',
+  'Are there threads that should be formally closed? Close them.',
+  'Are there new responsibilities that need to be registered as threads?',
+  'White C.O.R.E. Inc. — what advanced in the civilizational framework this week?',
+  'Earth Out of Order — which chapters or systems progressed? Current archive state?',
+  'White C.O.R.E. Research — what was logged from this week\'s reading?',
+  'PENSA Health Committee — is the year-one plan on track? What moved?',
+  'YAM Media — what was produced or advanced this week?',
+  'Personal Formation — was devotion and prayer consistent? Was journaling current?',
+  'Adjust next week\'s Time Architecture based on what needs attention.',
+  'Are stable state definitions still accurate for each thread? Update if not.'
+];
+const MONTHLY_R = [
+  'Full audit of Thread Registry — are stable state definitions still correct?',
+  'Has proportional time allocation drifted from actual priorities? Recalibrate.',
+  'Which threads have been "temporarily parked" for weeks and are actually dying? Close them.',
+  'Which threads are gaining momentum? What is driving it?',
+  'Which threads are stagnant? What is the root cause?',
+  'White C.O.R.E. Inc. — what advanced in the civilizational framework this month?',
+  'White C.O.R.E. Health Inc. — what advanced in institutional design this month?',
+  'Earth Out of Order — how many system chapters progressed? Archive status?',
+  'White C.O.R.E. Research — what books or papers completed? Key insights captured?',
+  'Medical School — are you progressing toward Internal Medicine specialty alignment? What gaps remain?',
+  'Personal Formation — is devotion architecturally central or being squeezed? Be honest.',
+  'PENSA Health Committee — is the committee producing fruit or managing entropy?',
+  'YAM Media — is media work serving the broader mandate or consuming disproportionate energy?',
+  'Behavioral accountability: Are you executing on priorities or substituting intellectual resolution for practical transformation?',
+  'Update next month\'s strategic priorities based on this audit.'
+];
+
+// ═══════════════════════════════════════════════════
+// STORAGE
+// ═══════════════════════════════════════════════════
+
+function getThreads(){
+  const s=localStorage.getItem('hps_threads');
+  if(!s){localStorage.setItem('hps_threads',JSON.stringify(DEFAULT_THREADS));return DEFAULT_THREADS;}
+  return JSON.parse(s);
+}
+function saveThreads(t){localStorage.setItem('hps_threads',JSON.stringify(t));}
+function getExits(){return JSON.parse(localStorage.getItem('hps_exits')||'[]');}
+function saveExits(e){localStorage.setItem('hps_exits',JSON.stringify(e));}
+function getTriages(){return JSON.parse(localStorage.getItem('hps_triages')||'[]');}
+function saveTriages(t){localStorage.setItem('hps_triages',JSON.stringify(t));}
+function getReviews(){return JSON.parse(localStorage.getItem('hps_reviews')||'[]');}
+function saveReviews(r){localStorage.setItem('hps_reviews',JSON.stringify(r));}
+
+// ═══════════════════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════════════════
+
+function daysSince(d){
+  if(!d)return null;
+  return Math.floor((Date.now()-new Date(d).getTime())/86400000);
+}
+function fmtDate(d){
+  if(!d)return 'Never';
+  return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+}
+function fmtDT(d){
+  if(!d)return '';
+  return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+function badge(status){
+  const m={active:'b-active',stable:'b-stable',critical:'b-critical',neglected:'b-neglected'};
+  const s=status||'active';
+  return `<span class="badge ${m[s]||'b-active'}"><span class="badge-dot"></span>${s[0].toUpperCase()+s.slice(1)}</span>`;
+}
+function autoStatus(t){
+  const d=daysSince(t.lastTouched);
+  if(d===null)return t.status||'active';
+  if(d>=7)return 'neglected';
+  if(t.minTouches>=5 && d>=3)return 'neglected';
+  return t.status||'active';
+}
+function catColor(cat){
+  const m={'academic':'var(--cat-med)','white-core':'var(--cat-wc)','ministry':'var(--cat-min)','formation':'var(--cat-form)'};
+  return m[cat]||'var(--text-muted)';
+}
+function uid(){return 'id_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);}
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+
+const VIEW_TITLES={
+  'dashboard':'Dashboard','threads':'Thread Registry','triage':'Daily Triage Protocol',
+  'exit-notes':'Exit Notes','time-arch':'Time Architecture',
+  'pulse':'Pulse Reviews','principles':'System Principles'
+};
+
+const RENDERERS={
+  'dashboard':renderDash,'threads':renderThreads,'triage':renderTriage,
+  'exit-notes':renderExits,'time-arch':renderTimeArch,
+  'pulse':renderPulse,'principles':renderPrinciples
+};
+
+function navigate(v){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  document.getElementById('view-'+v)?.classList.add('active');
+  document.querySelector(`.nav-item[data-view="${v}"]`)?.classList.add('active');
+  document.getElementById('topbar-title').textContent=VIEW_TITLES[v]||'';
+  if(RENDERERS[v])RENDERERS[v]();
+}
+
+document.querySelectorAll('.nav-item').forEach(el=>{
+  el.addEventListener('click',()=>navigate(el.dataset.view));
+});
+
+// ═══════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════
+
+function renderDash(){
+  const threads=getThreads();
+  const now=new Date();
+
+  const neglected=threads.filter(t=>{const d=daysSince(t.lastTouched);return d!==null&&d>=7;});
+  const untouched=threads.filter(t=>!t.lastTouched);
+  const triageToday=getTriages().filter(l=>l.date===now.toDateString()).length;
+
+  document.getElementById('dash-stats').innerHTML=`
+    <div class="stat-c"><div class="stat-n">${threads.length}</div><div class="stat-l">Active Threads</div></div>
+    <div class="stat-c"><div class="stat-n" style="color:${neglected.length>0?'var(--neglect)':'var(--stable)'}">${neglected.length}</div><div class="stat-l">Neglected</div></div>
+    <div class="stat-c"><div class="stat-n" style="color:${untouched.length>0?'var(--text-muted)':'var(--stable)'}">${untouched.length}</div><div class="stat-l">Never Touched</div></div>
+    <div class="stat-c"><div class="stat-n" style="color:${triageToday>0?'var(--stable)':'var(--text-muted)'}">${triageToday>0?'✓':'—'}</div><div class="stat-l">Today's Triage</div></div>
+  `;
+
+  let alerts='';
+  if(triageToday===0) alerts+=`<div class="alert a-info">⊕ Today's triage has not been run. Run it to identify your priorities.</div>`;
+  neglected.forEach(t=>{
+    const d=daysSince(t.lastTouched);
+    alerts+=`<div class="alert a-warn">⚠ <strong>${t.name}</strong> — ${d} days without contact. This thread is drifting toward abandonment.</div>`;
+  });
+  document.getElementById('dash-alerts').innerHTML=alerts;
+
+  document.getElementById('dash-grid').innerHTML=threads.map(t=>{
+    const d=daysSince(t.lastTouched);
+    const dl=d===null?'Never touched':d===0?'Touched today':`${d} day${d!==1?'s':''} ago`;
+    const dc=d===null||d>=7?'crit':d>=4?'warn':'';
+    return `
+    <div class="tc" data-cat="${t.category}" data-id="${t.id}" onclick="openDetail('${t.id}')">
+      <div class="tc-head">
+        <div><div class="tc-name">${t.name}</div><div class="tc-sub">${t.subtitle}</div></div>
+        <div class="tc-meta">
+          ${badge(autoStatus(t))}
+          <div class="tc-days ${dc}">${dl}</div>
+        </div>
+      </div>
+      <div class="tc-next"><span class="tc-next-label">Next Action</span>${t.nextAction||'—'}</div>
+      <div class="tc-btns">
+        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();quickTouch('${t.id}')">✓ Touch</button>
+        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openExitModal('${t.id}')">Exit Note</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function quickTouch(id){
+  const ts=getThreads();
+  const t=ts.find(x=>x.id===id);
+  if(t){t.lastTouched=new Date().toISOString();t.status='active';saveThreads(ts);renderDash();}
+}
+
+// ═══════════════════════════════════════════════════
+// THREAD REGISTRY
+// ═══════════════════════════════════════════════════
+
+function renderThreads(){
+  const threads=getThreads();
+  const cats=[
+    {id:'academic',label:'🎓 Academic / Medical'},
+    {id:'white-core',label:'⬡ White C.O.R.E.'},
+    {id:'ministry',label:'✦ Ministry & Leadership'},
+    {id:'formation',label:'◌ Personal Formation'}
+  ];
+  let html='';
+  cats.forEach(cat=>{
+    const cts=threads.filter(t=>t.category===cat.id);
+    if(!cts.length)return;
+    html+=`<div style="margin-bottom:28px;"><div style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-faint);margin-bottom:11px;">${cat.label}</div>`;
+    cts.forEach(t=>{
+      const d=daysSince(t.lastTouched);
+      const dl=d===null?'Never':d===0?'Today':`${d}d ago`;
+      html+=`
+      <div class="card" style="margin-bottom:10px;padding-left:21px;position:relative;overflow:hidden;">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:${catColor(t.category)};"></div>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;">
+          <div><div class="card-title" style="margin-bottom:2px;">${t.name}</div><div class="card-sub" style="margin-bottom:0;">${t.subtitle}</div></div>
+          <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:14px;">
+            ${badge(autoStatus(t))}
+            <span style="font-size:10px;color:var(--text-muted);">${dl}</span>
+          </div>
+        </div>
+        <div class="sdb">
+          <div class="sdb-label">Stable State Definition</div>
+          <div class="sdb-text">${t.stable}</div>
+        </div>
+        <div style="margin-top:11px;margin-bottom:9px;">
+          <div style="font-size:8.5px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--text-faint);margin-bottom:3px;">Next Action</div>
+          <div style="font-size:11.5px;color:var(--text-muted);">${t.nextAction||'—'}</div>
+        </div>
+        <div style="font-size:9.5px;color:var(--text-faint);">Touch minimum: <span style="color:var(--text-muted);">${t.minTouches}× / week</span> · Last touched: <span style="color:var(--text-muted);">${fmtDate(t.lastTouched)}</span></div>
+        <div class="tc-btns" style="margin-top:11px;">
+          <button class="btn btn-gold btn-sm" onclick="quickTouch('${t.id}');renderThreads()">✓ Touch Now</button>
+          <button class="btn btn-outline btn-sm" onclick="openEditModal('${t.id}')">Edit</button>
+          <button class="btn btn-ghost btn-sm" onclick="openExitModal('${t.id}')">Exit Note</button>
+          <button class="btn btn-ghost btn-sm" onclick="setStatus('${t.id}','stable');renderThreads()">Mark Stable</button>
+          <button class="btn btn-ghost btn-sm" style="color:var(--crit);" onclick="setStatus('${t.id}','critical');renderThreads()">Mark Critical</button>
+        </div>
+      </div>`;
+    });
+    html+='</div>';
+  });
+  document.getElementById('thread-list').innerHTML=html;
+}
+
+function setStatus(id,status){
+  const ts=getThreads();const t=ts.find(x=>x.id===id);
+  if(t){t.status=status;saveThreads(ts);}
+}
+
+// ═══════════════════════════════════════════════════
+// TRIAGE
+// ═══════════════════════════════════════════════════
+
+let triSel={q1:[],q2:[],q3:[],q4:[]};
+
+function renderTriage(){
+  triSel={q1:[],q2:[],q3:[],q4:[]};
+  const ts=getThreads();
+  ['q1','q2','q3','q4'].forEach(q=>{
+    document.getElementById('t'+q).innerHTML=ts.map(t=>`
+      <div class="tq-item">
+        <input type="checkbox" class="tq-cb" id="${q}-${t.id}" onchange="toggleSel('${q}','${t.id}',this.checked)">
+        <label class="tq-label" for="${q}-${t.id}">${t.name}</label>
+      </div>`).join('');
+  });
+  renderTriHist();
+}
+
+function toggleSel(q,id,checked){
+  if(checked){if(!triSel[q].includes(id))triSel[q].push(id);}
+  else{triSel[q]=triSel[q].filter(x=>x!==id);}
+}
+
+function genTriage(){
+  const ts=getThreads();
+  const reasons={
+    q1:'Actively deteriorating — immediate intervention required',
+    q2:'At critical transition point — blocked without a decision',
+    q3:'Neglected longest — at risk of drift',
+    q4:'Highest-leverage for long-term trajectory — strategic'
+  };
+  const map=new Map();
+  ['q1','q2','q3','q4'].forEach((q,qi)=>{
+    triSel[q].forEach(id=>{
+      if(!map.has(id)){
+        const t=ts.find(x=>x.id===id);
+        if(t)map.set(id,{name:t.name,reason:reasons[q],qp:qi});
+      }
+    });
+  });
+  ts.forEach(t=>{
+    if(!map.has(t.id)){
+      const d=daysSince(t.lastTouched);
+      if(d!==null&&d>=7)map.set(t.id,{name:t.name,reason:`${d} days without contact — approaching abandonment`,qp:3});
+    }
+  });
+  const sorted=[...map.values()].sort((a,b)=>a.qp-b.qp);
+  if(!sorted.length){alert('No threads selected. Check threads matching each question.');return;}
+  document.getElementById('plist').innerHTML=sorted.slice(0,5).map((p,i)=>`
+    <li class="pitem">
+      <div class="pnum">${i+1}</div>
+      <div><div class="pname">${p.name}</div><div class="preason">${p.reason}</div></div>
+    </li>`).join('');
+  window._triCurrent=sorted;
+  document.getElementById('triage-out').classList.remove('hidden');
+}
+
+function clearTriage(){
+  triSel={q1:[],q2:[],q3:[],q4:[]};
+  document.querySelectorAll('.tq-cb').forEach(cb=>cb.checked=false);
+  document.getElementById('triage-out').classList.add('hidden');
+}
+
+function saveTriage(){
+  if(!window._triCurrent)return;
+  const logs=getTriages();
+  const now=new Date();
+  logs.push({date:now.toDateString(),time:now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),priorities:window._triCurrent.slice(0,5)});
+  saveTriages(logs);
+  alert('Triage logged.');
+  renderTriHist();
+}
+
+function renderTriHist(){
+  const logs=getTriages();
+  const el=document.getElementById('triage-hist');
+  if(!logs.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">⊕</div><div class="empty-text">No triage logs yet.</div></div>';return;}
+  el.innerHTML=logs.slice().reverse().slice(0,10).map(l=>`
+    <div class="card" style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
+        <div style="font-weight:600;font-size:13px;">${l.date}</div>
+        <div style="font-size:10px;color:var(--text-muted);">${l.time}</div>
+      </div>
+      ${l.priorities.map((p,i)=>`
+        <div style="display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--border);">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:var(--gold);width:18px;">${i+1}</span>
+          <div><div style="font-size:12.5px;">${p.name}</div><div style="font-size:10px;color:var(--text-muted);">${p.reason}</div></div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// EXIT NOTES
+// ═══════════════════════════════════════════════════
+
+window._exitThreadId=null;
+
+function openExitModal(threadId){
+  const ts=getThreads();
+  const sel=document.getElementById('en-thread');
+  sel.innerHTML=ts.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+  if(threadId)sel.value=threadId;
+  ['en-where','en-next','en-q'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('en-why').value='stable';
+  window._exitThreadId=threadId;
+  openModal('mo-exit');
+}
+
+function fromDetailToExit(){
+  closeModal('mo-detail');
+  if(window._detailThreadId)openExitModal(window._detailThreadId);
+}
+
+function saveExit(){
+  const threadId=document.getElementById('en-thread').value;
+  const where=document.getElementById('en-where').value.trim();
+  const why=document.getElementById('en-why').value;
+  const next=document.getElementById('en-next').value.trim();
+  const q=document.getElementById('en-q').value.trim();
+  if(!where||!next){alert('Please fill in "Where I stopped" and "Next action".');return;}
+  const exits=getExits();
+  const ts=getThreads();
+  const t=ts.find(x=>x.id===threadId);
+  exits.unshift({id:uid(),threadId,threadName:t?t.name:threadId,timestamp:new Date().toISOString(),where,why,next,openQ:q});
+  saveExits(exits);
+  if(t){t.nextAction=next;t.lastTouched=new Date().toISOString();saveThreads(ts);}
+  closeModal('mo-exit');
+  renderExits();
+}
+
+function renderExits(){
+  const exits=getExits();
+  const el=document.getElementById('en-list');
+  if(!exits.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">⊢</div><div class="empty-text">No exit notes yet. Start logging when you leave a thread.</div></div>';return;}
+  const whyL={'stable':'Thread reached stable state','urgent-switch':'Urgent switch by triage','time-ended':'Time block ended','interruption':'External interruption','energy':'Energy depleted'};
+  el.innerHTML=exits.slice(0,30).map(n=>`
+    <div class="en">
+      <div class="en-head">
+        <div class="en-thread">${n.threadName}</div>
+        <div class="en-time">${fmtDT(n.timestamp)}</div>
+      </div>
+      <div class="en-sec"><div class="en-label">Where I stopped</div><div class="en-content">${n.where}</div></div>
+      <div class="en-sec"><div class="en-label">Why I stopped</div><div class="en-content">${whyL[n.why]||n.why}</div></div>
+      <div class="en-sec"><div class="en-label">Next action on return</div><div class="en-content" style="color:var(--text);">${n.next}</div></div>
+      ${n.openQ?`<div class="en-sec"><div class="en-label">Open questions</div><div class="en-content">${n.openQ}</div></div>`:''}
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// TIME ARCHITECTURE
+// ═══════════════════════════════════════════════════
+
+function renderTimeArch(){
+  document.getElementById('ta-fixed').innerHTML=FIXED_BLOCKS.map(b=>`
+    <div class="tb fixed"><div class="tb-label">Fixed · ${b.time}</div><div class="tb-name">${b.name}</div><div class="tb-detail">${b.detail}</div></div>`).join('');
+  document.getElementById('ta-prot').innerHTML=PROT_BLOCKS.map(b=>`
+    <div class="tb protected"><div class="tb-label">Protected · ${b.time}</div><div class="tb-name">${b.name}</div><div class="tb-detail">${b.detail}</div></div>`).join('');
+  document.getElementById('ta-flex').innerHTML=FLEX_BLOCKS.map(b=>`
+    <div class="tb flex"><div class="tb-label">Flex · ${b.time}</div><div class="tb-name">${b.name}</div><div class="tb-detail">${b.detail}</div></div>`).join('');
+
+  const ts=getThreads();
+  document.getElementById('ta-touch').innerHTML=ts.map(t=>{
+    const d=daysSince(t.lastTouched);
+    const ok=d===null||d<Math.ceil(7/t.minTouches)+1;
+    return `<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);">
+      <span style="font-size:11.5px;color:var(--text-muted);">${t.name}</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:10.5px;color:${catColor(t.category)};">${t.minTouches}× / wk</span>
+        <span style="font-size:11px;color:${ok?'var(--stable)':'var(--neglect)'};">${ok?'✓':'!'}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  document.getElementById('ta-matrix').innerHTML=`
+    <div class="card">
+      <div style="font-size:10.5px;color:var(--text-muted);margin-bottom:13px;">Illustrative weekly allocation. Adjust daily via triage based on thread status and priorities.</div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:11px;">
+          <thead><tr>
+            <th style="text-align:left;padding:5px 10px;color:var(--text-faint);font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;width:160px;">Thread</th>
+            ${days.map(d=>`<th style="text-align:center;padding:5px 6px;color:var(--text-faint);font-size:9px;font-weight:700;letter-spacing:0.08em;">${d}</th>`).join('')}
+          </tr></thead>
+          <tbody>${WEEKLY_MATRIX.map(r=>`
+            <tr style="border-top:1px solid var(--border);">
+              <td style="padding:8px 10px;color:var(--text-muted);font-size:11px;font-weight:500;border-left:3px solid ${catColor(r.cat)};padding-left:10px;">${r.name}</td>
+              ${r.cells.map(c=>`<td style="text-align:center;padding:8px 5px;color:${c?catColor(r.cat):'var(--text-faint)'};font-size:12px;">${c||'·'}</td>`).join('')}
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// PULSE REVIEWS
+// ═══════════════════════════════════════════════════
+
+function renderPulse(){
+  function mkList(items,prefix){
+    return items.map((item,i)=>`
+      <div class="rci">
+        <input type="checkbox" class="rc" id="${prefix}-${i}">
+        <label class="rct" for="${prefix}-${i}">${item}</label>
+      </div>`).join('');
+  }
+  document.getElementById('r-daily-am').innerHTML=mkList(DAILY_AM,'dam');
+  document.getElementById('r-daily-pm').innerHTML=mkList(DAILY_PM,'dpm');
+  document.getElementById('r-weekly-list').innerHTML=mkList(WEEKLY_R,'wkl');
+  document.getElementById('r-monthly-list').innerHTML=mkList(MONTHLY_R,'mol');
+  renderRevHist();
+
+  document.querySelectorAll('.rt').forEach(tab=>{
+    tab.onclick=()=>{
+      document.querySelectorAll('.rt').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.r-content').forEach(c=>c.classList.add('hidden'));
+      tab.classList.add('active');
+      document.getElementById('r-'+tab.dataset.r).classList.remove('hidden');
+    };
+  });
+}
+
+function logReview(type){
+  const rs=getReviews();
+  rs.unshift({type,timestamp:new Date().toISOString(),date:new Date().toDateString()});
+  saveReviews(rs);
+  alert(`${type[0].toUpperCase()+type.slice(1)} review logged.`);
+  renderRevHist();
+}
+
+function renderRevHist(){
+  const rs=getReviews();
+  const el=document.getElementById('rev-hist');
+  if(!rs.length){el.innerHTML='<div class="empty-state"><div class="empty-text">No reviews logged yet.</div></div>';return;}
+  el.innerHTML=rs.slice(0,20).map(r=>{
+    const bc=r.type==='monthly'?'b-critical':r.type==='weekly'?'b-active':'b-stable';
+    return `<div class="hist-item"><span class="badge ${bc}">${r.type}</span><span style="font-size:12px;color:var(--text-muted);">${r.date}</span><span style="font-size:10px;color:var(--text-faint);">${fmtDT(r.timestamp)}</span></div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// PRINCIPLES
+// ═══════════════════════════════════════════════════
+
+function renderPrinciples(){
+  document.getElementById('principles-content').innerHTML=PRINCIPLES.map((p,i)=>`
+    <div class="card" style="margin-bottom:13px;">
+      <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:9px;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold);opacity:0.35;width:26px;">${String(i+1).padStart(2,'0')}</div>
+        <div class="card-title" style="margin-bottom:0;">${p.title}</div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.75;padding-left:38px;">${p.body}</div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// THREAD DETAIL MODAL
+// ═══════════════════════════════════════════════════
+
+window._detailThreadId=null;
+
+function openDetail(id){
+  const ts=getThreads();
+  const t=ts.find(x=>x.id===id);
+  if(!t)return;
+  window._detailThreadId=id;
+  const d=daysSince(t.lastTouched);
+  const exits=getExits().filter(n=>n.threadId===id).slice(0,3);
+  document.getElementById('mo-detail-name').textContent=t.name;
+  document.getElementById('mo-detail-body').innerHTML=`
+    <div class="td-hero" data-cat="${t.category}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+        <div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:3px;">${t.subtitle}</div>
+          <div style="font-size:9px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.09em;">${{academic:'Academic / Medical','white-core':'White C.O.R.E.',ministry:'Ministry & Leadership',formation:'Personal Formation'}[t.category]||t.category}</div>
+        </div>
+        <div style="text-align:right;">
+          ${badge(autoStatus(t))}
+          <div style="font-size:9.5px;color:var(--text-muted);margin-top:4px;">Last: ${fmtDate(t.lastTouched)}</div>
+        </div>
+      </div>
+      <div class="sdb"><div class="sdb-label">Stable State Definition</div><div class="sdb-text">${t.stable}</div></div>
+    </div>
+    <div style="margin-bottom:14px;">
+      <div style="font-size:8.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);margin-bottom:7px;">Current Next Action</div>
+      <div style="font-size:13px;color:var(--text);line-height:1.6;padding:11px 13px;background:var(--surface2);border-radius:5px;border:1px solid var(--border);">${t.nextAction||'—'}</div>
+    </div>
+    <div class="fg">
+      <label class="fl">Update Next Action</label>
+      <textarea class="fta" id="detail-next" style="min-height:55px;">${t.nextAction||''}</textarea>
+    </div>
+    ${exits.length?`
+    <div>
+      <div style="font-size:8.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);margin-bottom:8px;">Recent Exit Notes</div>
+      ${exits.map(n=>`<div style="padding:9px 11px;background:var(--surface2);border-radius:5px;border:1px solid var(--border);margin-bottom:7px;">
+        <div style="font-size:9.5px;color:var(--text-faint);margin-bottom:5px;">${fmtDT(n.timestamp)}</div>
+        <div style="font-size:11.5px;color:var(--text-muted);">${n.next}</div>
+      </div>`).join('')}
+    </div>`:''}`
+  ;
+  openModal('mo-detail');
+}
+
+function touchFromDetail(){
+  const ts=getThreads();
+  const t=ts.find(x=>x.id===window._detailThreadId);
+  if(!t)return;
+  const nextEl=document.getElementById('detail-next');
+  if(nextEl&&nextEl.value.trim())t.nextAction=nextEl.value.trim();
+  t.lastTouched=new Date().toISOString();t.status='active';
+  saveThreads(ts);closeModal('mo-detail');renderDash();
+}
+
+// ═══════════════════════════════════════════════════
+// ADD / EDIT THREAD
+// ═══════════════════════════════════════════════════
+
+window._editId=null;
+
+function openAddModal(){
+  window._editId=null;
+  document.getElementById('mo-thread-title').textContent='New Thread';
+  ['tf-name','tf-sub','tf-stable','tf-next'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('tf-cat').value='white-core';
+  document.getElementById('tf-touches').value=2;
+  openModal('mo-thread');
+}
+
+function openEditModal(id){
+  const ts=getThreads();const t=ts.find(x=>x.id===id);if(!t)return;
+  window._editId=id;
+  document.getElementById('mo-thread-title').textContent='Edit Thread';
+  document.getElementById('tf-name').value=t.name;
+  document.getElementById('tf-sub').value=t.subtitle;
+  document.getElementById('tf-cat').value=t.category;
+  document.getElementById('tf-stable').value=t.stable;
+  document.getElementById('tf-next').value=t.nextAction||'';
+  document.getElementById('tf-touches').value=t.minTouches;
+  openModal('mo-thread');
+}
+
+function saveThread(){
+  const name=document.getElementById('tf-name').value.trim();
+  const sub=document.getElementById('tf-sub').value.trim();
+  const cat=document.getElementById('tf-cat').value;
+  const stable=document.getElementById('tf-stable').value.trim();
+  const next=document.getElementById('tf-next').value.trim();
+  const touches=parseInt(document.getElementById('tf-touches').value)||2;
+  if(!name||!stable){alert('Thread name and stable state definition are required.');return;}
+  const ts=getThreads();
+  if(window._editId){
+    const t=ts.find(x=>x.id===window._editId);
+    if(t){t.name=name;t.subtitle=sub;t.category=cat;t.stable=stable;t.nextAction=next;t.minTouches=touches;}
+  }else{
+    ts.push({id:uid(),name,subtitle:sub,category:cat,stable,status:'active',lastTouched:null,nextAction:next,minTouches:touches,priority:ts.length+1});
+  }
+  saveThreads(ts);closeModal('mo-thread');renderThreads();
+}
+
+// ═══════════════════════════════════════════════════
+// MODAL UTILS
+// ═══════════════════════════════════════════════════
+
+function openModal(id){document.getElementById(id).classList.remove('hidden');}
+function closeModal(id){document.getElementById(id).classList.add('hidden');}
+document.querySelectorAll('.mo').forEach(el=>{
+  el.addEventListener('click',e=>{if(e.target===el)el.classList.add('hidden');});
+});
+
+// ═══════════════════════════════════════════════════
+// TOPBAR CLOCK
+// ═══════════════════════════════════════════════════
+
+function updateClock(){
+  const now=new Date();
+  const d=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const t=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('topbar-date').innerHTML=`${d}<br>${t}`;
+}
+updateClock();setInterval(updateClock,30000);
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+
+renderDash();
+</script>
+</body>
+</html>
